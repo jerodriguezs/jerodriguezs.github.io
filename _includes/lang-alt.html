@@ -1,0 +1,11 @@
+{% comment %}
+  Sets page_lang, alt_lang and alt_url (the same page in the other language).
+  Pages are paired by the `ref` front matter key; pages without a pair point
+  to the other language's home page.
+{% endcomment %}
+{% assign page_lang = page.lang | default: "en" %}
+{% if page_lang == "es" %}{% assign alt_lang = "en" %}{% assign alt_url = "/" %}{% else %}{% assign alt_lang = "es" %}{% assign alt_url = "/es/" %}{% endif %}
+{% if page.ref %}
+  {% assign alt_pages = site.pages | where: "ref", page.ref | where: "lang", alt_lang %}
+  {% if alt_pages.size > 0 %}{% assign alt_url = alt_pages.first.url %}{% endif %}
+{% endif %}

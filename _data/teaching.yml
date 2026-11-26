@@ -1,12 +1,17 @@
 # Teaching page cards, grouped by role. Fields: title, meta (instructor/term), description.
+# Spanish version: heading_es, title_es, description_es (fallback to English).
+# Terms in meta are translated automatically (Spring/Fall).
 
 - heading: "Instructor - Columbia University"
+  heading_es: "Profesor - Columbia University"
   courses:
     - title: "Data Analysis for Policy and Decision Making II"
       meta: "Spring 2022"
       description: "This is an intermediate-level course in non-experimental quantitative research methods, especially those related to education policy. The class examines such topics as residual analysis, modeling non-linear relationships and interactions using regression, logistic regression, missing data analyses, multilevel models, and principal components analysis. The course interweaves several concepts: framing research questions; using moderately advanced statistical approaches; learning to manipulate a large-scale longitudinal database; designing empirical tests to examine policy issues with appropriate statistical techniques; and interpreting and conveying research results to diverse audiences."
+      description_es: "Curso de nivel intermedio en métodos cuantitativos no experimentales, en particular los relacionados con política educativa. El curso cubre análisis de residuos, modelamiento de relaciones no lineales e interacciones mediante regresión, regresión logística, análisis de datos faltantes, modelos multinivel y análisis de componentes principales. El curso integra varios conceptos: formular preguntas de investigación; usar métodos estadísticos moderadamente avanzados; manejar una base de datos longitudinal de gran escala; diseñar pruebas empíricas para examinar temas de política con técnicas estadísticas adecuadas; e interpretar y comunicar resultados de investigación a audiencias diversas."
 
 - heading: "Teaching Assistant - Columbia University"
+  heading_es: "Ayudante - Columbia University"
   courses:
     - title: "Quantitative Methods for Evaluating Education Policies and Programs"
       meta: "Prof. Peter Bergman, Spring 2020 & 2021"
@@ -14,18 +19,26 @@
       meta: "Prof. Jordan Matsudaira, Fall 2019 & 2020"
 
 - heading: "Teaching Assistant - Universidad de Chile"
+  heading_es: "Ayudante - Universidad de Chile"
   courses:
     - title: "Labor Market & Labor Economics"
+      title_es: "Mercado del Trabajo y Economía Laboral"
       meta: "Prof. Jaime Ruiz Tagle, Spring 2011"
     - title: "Issues in Social Project Evaluation"
+      title_es: "Tópicos de Evaluación Social de Proyectos"
       meta: "Prof. Jaime Ruiz Tagle, Spring 2011"
     - title: "Econometrics I"
+      title_es: "Econometría I"
       meta: "Prof. Jaime Ruiz Tagle, Fall 2012"
     - title: "Economics 101"
+      title_es: "Introducción a la Economía"
       meta: "Prof. Dante Contreras, Fall 2011 & 2012"
     - title: "Labor Economics"
+      title_es: "Economía Laboral"
       meta: "Prof. Dante Contreras, Fall 2011"
     - title: "Labor Economics"
+      title_es: "Economía Laboral"
       meta: "Prof. David Bravo, Spring 2010"
     - title: "Calculus II"
+      title_es: "Cálculo II"
       meta: "Prof. Freddy Rojas, Spring 2010"

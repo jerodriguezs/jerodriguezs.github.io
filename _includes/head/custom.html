@@ -45,6 +45,27 @@
 </script>
 
 
+<!-- Language: English is the default; Spanish lives under /es/. The toggle
+     saves the choice, and English pages redirect to Spanish when it is saved. -->
+{% include lang-alt.html %}
+{% if page.ref %}
+<link rel="alternate" hreflang="{{ page_lang }}" href="{{ site.url }}{{ page.url }}">
+<link rel="alternate" hreflang="{{ alt_lang }}" href="{{ site.url }}{{ alt_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}{% if page_lang == 'en' %}{{ page.url }}{% else %}{{ alt_url }}{% endif %}">
+{% endif %}
+<script>
+  (function () {
+    var lang = '{{ page_lang }}';
+    var altUrl = '{{ base_path }}{{ alt_url }}';
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (saved === 'es' && lang === 'en') { window.location.replace(altUrl); }
+    window.setLang = function (next) {
+      try { localStorage.setItem('lang', next); } catch (e) {}
+    };
+  })();
+</script>
+
 <!-- end custom head snippets -->
 
 <!--

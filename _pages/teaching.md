@@ -1,4 +1,6 @@
 ---
+lang: en
+ref: teaching
 title: "Teaching"
 permalink: /teaching/
 author_profile: true

@@ -3,14 +3,32 @@
   optional except title): status (badge), title, authors, meta (course
   instructor/term), venue (Markdown), description, links (list of label/url;
   relative urls get base_path).
+  On Spanish pages (page.lang == "es") each field uses <field>_es when present;
+  otherwise status and link labels come from _data/i18n.yml, and authors/meta
+  get word-level replacements (with -> con, and -> y, Spring/Fall).
 {% endcomment %}
 {% assign paper = include.paper %}
+{% assign card_title = paper.title %}
+{% assign card_status = paper.status %}
+{% assign card_authors = paper.authors %}
+{% assign card_meta = paper.meta %}
+{% assign card_venue = paper.venue %}
+{% assign card_description = paper.description %}
+{% if page.lang == "es" %}
+  {% assign t = site.data.i18n.es %}
+  {% assign card_title = paper.title_es | default: paper.title %}
+  {% if paper.status %}{% assign card_status = paper.status_es | default: t.status[paper.status] | default: paper.status %}{% endif %}
+  {% if paper.authors %}{% assign card_authors = paper.authors_es | default: paper.authors | replace_first: "with ", "con " | replace: ", and ", " y " | replace: " and ", " y " %}{% endif %}
+  {% if paper.meta %}{% assign card_meta = paper.meta_es | default: paper.meta | replace: "Spring", "Primavera" | replace: "Fall", "Otoño" | replace: " & ", " y " %}{% endif %}
+  {% assign card_venue = paper.venue_es | default: paper.venue %}
+  {% assign card_description = paper.description_es | default: paper.description %}
+{% endif %}
 <div class="paper-card">
-  {% if paper.status %}<span class="paper-card__badge">{{ paper.status }}</span>{% endif %}
-  <p class="paper-card__title">{{ paper.title }}</p>
-  {% if paper.authors %}<p class="paper-card__authors">{{ paper.authors }}</p>{% endif %}
-  {% if paper.meta %}<p class="paper-card__authors">{{ paper.meta }}</p>{% endif %}
-  {% if paper.venue %}<p class="paper-card__venue">{{ paper.venue | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
-  {% if paper.description %}<p class="paper-card__description">{{ paper.description }}</p>{% endif %}
-  {% if paper.links %}<p class="paper-card__links">{% for link in paper.links %}<a href="{% if link.url contains '://' %}{{ link.url }}{% else %}{{ base_path }}{{ link.url }}{% endif %}" target="_blank">{{ link.label }}</a>{% endfor %}</p>{% endif %}
+  {% if card_status %}<span class="paper-card__badge">{{ card_status }}</span>{% endif %}
+  <p class="paper-card__title">{{ card_title }}</p>
+  {% if card_authors %}<p class="paper-card__authors">{{ card_authors }}</p>{% endif %}
+  {% if card_meta %}<p class="paper-card__authors">{{ card_meta }}</p>{% endif %}
+  {% if card_venue %}<p class="paper-card__venue">{{ card_venue | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
+  {% if card_description %}<p class="paper-card__description">{{ card_description }}</p>{% endif %}
+  {% if paper.links %}<p class="paper-card__links">{% for link in paper.links %}{% assign link_label = link.label %}{% if page.lang == "es" %}{% assign link_label = link.label_es | default: site.data.i18n.es.links[link.label] | default: link.label %}{% endif %}<a href="{% if link.url contains '://' %}{{ link.url }}{% else %}{{ base_path }}{{ link.url }}{% endif %}" target="_blank">{{ link_label }}</a>{% endfor %}</p>{% endif %}
 </div>

@@ -1,4 +1,6 @@
 ---
+lang: en
+ref: research
 title: "Research"
 collection: research
 permalink: /research/

@@ -163,7 +163,7 @@ html[data-theme="dark"] blockquote {
 }
 
 .masthead__menu {
-  padding-right: 2.75em;
+  padding-right: 5.25em;
 }
 
 .theme-toggle {
@@ -199,4 +199,35 @@ html[data-theme="dark"] .theme-toggle .fa-moon {
 
 html[data-theme="dark"] .theme-toggle .fa-sun {
   display: inline-block;
+}
+
+/* Language toggle (EN/ES), left of the theme toggle */
+.lang-toggle {
+  position: absolute;
+  top: 50%;
+  right: 3.4em;
+  transform: translateY(-50%);
+  width: 2.25em;
+  height: 2.25em;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: #7a8288;
+  font-family: "Source Sans 3", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 2.15em;
+  text-align: center;
+  text-decoration: none;
+}
+
+.lang-toggle:hover,
+.lang-toggle:focus-visible {
+  border-color: currentColor;
+  color: #7a8288;
+}
+
+html[data-theme="dark"] .lang-toggle,
+html[data-theme="dark"] .lang-toggle:hover {
+  color: var(--dm-muted);
 }

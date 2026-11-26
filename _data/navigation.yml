@@ -14,3 +14,14 @@ main:
 
   #- title: "Other"
     #url: /other/
+
+# Spanish navigation (/es/ pages)
+main_es:
+  - title: "Investigación"
+    url: /es/research/
+
+  - title: "Docencia"
+    url: /es/teaching/
+
+  - title: "CV"
+    url: /es/cv/

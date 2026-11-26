@@ -1,4 +1,6 @@
 {% include base_path %}
+{% include lang-alt.html %}
+{% if page_lang == "es" %}{% assign nav_links = site.data.navigation.main_es %}{% assign home_url = "/es/" %}{% else %}{% assign nav_links = site.data.navigation.main %}{% assign home_url = "/" %}{% endif %}
 
 <div class="masthead">
   <div class="masthead__inner-wrap">
@@ -6,8 +8,8 @@
       <nav id="site-nav" class="greedy-nav">
         <button><div class="navicon"></div></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/">{{ site.title }}</a></li>
-          {% for link in site.data.navigation.main %}
+          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}{{ home_url }}">{{ site.title }}</a></li>
+          {% for link in nav_links %}
             {% if link.url contains 'http' %}
               {% assign domain = '' %}
               {% else %}
@@ -19,7 +21,8 @@
         <ul class="hidden-links hidden"></ul>
       </nav>
     </div>
-    <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <a class="lang-toggle" href="{{ base_path }}{{ alt_url }}" hreflang="{{ alt_lang }}" lang="{{ alt_lang }}" onclick="setLang('{{ alt_lang }}')" aria-label="{{ site.data.i18n[page_lang].toggle_label }}" title="{{ site.data.i18n[page_lang].toggle_label }}">{{ alt_lang | upcase }}</a>
+    <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="{% if page_lang == 'es' %}Cambiar modo oscuro{% else %}Toggle dark mode{% endif %}" title="{% if page_lang == 'es' %}Cambiar modo oscuro{% else %}Toggle dark mode{% endif %}">
       <i class="fas fa-moon" aria-hidden="true"></i>
       <i class="fas fa-sun" aria-hidden="true"></i>
     </button>

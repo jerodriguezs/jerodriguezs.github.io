@@ -1,4 +1,6 @@
 ---
+lang: en
+ref: cv
 title: "CV"
 permalink: /cv/
 author_profile: true

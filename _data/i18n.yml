@@ -1,0 +1,25 @@
+# Interface strings and card translations for the Spanish version (/es/).
+# Paper titles stay in English. Card fields can also be overridden per item
+# with <field>_es keys in featured.yml, research.yml and teaching.yml.
+
+es:
+  follow: "Seguir"
+  toggle_label: "View in English"
+  # Link labels on paper cards
+  links:
+    "Abstract": "Resumen"
+    "Paper": "Documento"
+    "Article": "Artículo"
+    "Summary": "Síntesis"
+    "NBER": "NBER"
+    "NBER Working Paper": "Documento de trabajo NBER"
+    "Press: Inside Higher Ed": "Prensa: Inside Higher Ed"
+  # Status badges
+  status:
+    "Conditionally accepted, JPE Micro": "Aceptado condicionalmente, JPE Micro"
+    "Conditionally accepted": "Aceptado condicionalmente"
+    "Submitted, JPE": "Enviado, JPE"
+
+en:
+  follow: "Follow"
+  toggle_label: "Ver en español"
